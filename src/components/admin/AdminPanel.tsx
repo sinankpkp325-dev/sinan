@@ -15,12 +15,16 @@ import {
   X,
   CloudUpload,
   Lock,
+  Copy,
+  Check,
+  AlertCircle,
 } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { fetchMessages, syncDefaultsToCloud } from '../../services/portfolioService';
 import { formatErrorMessage } from '../../lib/validation';
 import { ContactMessage } from '../../types';
 import { ADMIN_EMAIL } from '../../lib/firebase';
+import firebaseConfig from '../../../firebase-applet-config.json';
 import AdminMessagesView from './AdminMessagesView';
 import AdminProfileView from './AdminProfileView';
 import AdminProjectsView from './AdminProjectsView';
@@ -87,6 +91,8 @@ export default function AdminPanel({ onExit }: AdminPanelProps) {
   const [selectedInboxId, setSelectedInboxId] = useState<string | null>(null);
   const [syncingDefaults, setSyncingDefaults] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
+  const [unauthorizedDomain, setUnauthorizedDomain] = useState<string | null>(null);
+  const [copiedDomain, setCopiedDomain] = useState(false);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const notify = useCallback((type: 'success' | 'error', text: string) => {
@@ -117,12 +123,29 @@ export default function AdminPanel({ onExit }: AdminPanelProps) {
 
   const handleSignIn = async () => {
     setSigningIn(true);
+    setUnauthorizedDomain(null);
+    setCopiedDomain(false);
     try {
       await signInAdmin();
     } catch (err) {
+      const raw = err instanceof Error ? err.message : String(err);
+      if (raw.includes('auth/unauthorized-domain') && typeof window !== 'undefined') {
+        setUnauthorizedDomain(window.location.hostname);
+      }
       notify('error', formatErrorMessage(err));
     } finally {
       setSigningIn(false);
+    }
+  };
+
+  const handleCopyDomain = async () => {
+    if (!unauthorizedDomain) return;
+    try {
+      await navigator.clipboard.writeText(unauthorizedDomain);
+      setCopiedDomain(true);
+      window.setTimeout(() => setCopiedDomain(false), 2000);
+    } catch {
+      notify('error', 'Could not copy automatically. Please copy the domain text manually.');
     }
   };
 
@@ -187,6 +210,43 @@ export default function AdminPanel({ onExit }: AdminPanelProps) {
             <ShieldCheck className="w-4 h-4" />
             <span>{signingIn ? 'Opening Google Sign-In...' : 'Sign in with Google'}</span>
           </button>
+
+          {unauthorizedDomain && (
+            <div className="mt-4 rounded-xl bg-amber-950/30 border border-amber-500/35 p-4 text-left space-y-3">
+              <div className="flex items-start gap-2 text-xs text-amber-200">
+                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-amber-100">Domain not authorized for Google Sign-In</p>
+                  <p className="text-amber-200/80 mt-1 leading-relaxed">
+                    Add this domain under Firebase Console → Authentication → Settings → Authorized domains, then click Sign in again.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 rounded-lg bg-[#050505] border border-slate-800 px-3 py-2">
+                <code className="text-[11px] font-mono text-slate-200 truncate flex-1">
+                  {unauthorizedDomain}
+                </code>
+                <button
+                  type="button"
+                  onClick={handleCopyDomain}
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#3B82F6] hover:text-blue-300 shrink-0"
+                >
+                  {copiedDomain ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedDomain ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+              <a
+                href={`https://console.firebase.google.com/project/${encodeURIComponent(firebaseConfig.projectId)}/authentication/settings`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8] hover:underline"
+              >
+                <span>Open Firebase Auth Settings</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
+
           <button
             type="button"
             onClick={onExit}

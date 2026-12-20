@@ -126,6 +126,13 @@ export function formatErrorMessage(error: unknown): string {
     if (error.message.includes('auth/popup-closed-by-user')) {
       return 'Sign-in popup was closed before completing authentication.';
     }
+    if (error.message.includes('auth/popup-blocked')) {
+      return 'Sign-in popup was blocked by your browser. Please allow popups for this site and try again.';
+    }
+    if (error.message.includes('auth/unauthorized-domain')) {
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+      return `Sign-in is blocked because "${host}" is not in Firebase Authorized Domains. Add it in Firebase Console → Authentication → Settings → Authorized domains.`;
+    }
     return error.message;
   }
   return 'An unexpected error occurred. Please try again.';
