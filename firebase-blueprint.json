@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "SiteProfile": {
+      "title": "SiteProfile",
+      "description": "Public portfolio identity, bio, media URLs, contact details, availability, and headline stats.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "bio": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "instagram": { "type": "string", "maxLength": 500 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "whatsappUrl": { "type": "string", "maxLength": 500 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "availability": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "availabilityStatus": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "responseSpeed": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "collaborationStyle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "stats": { "type": "array", "description": "Up to 6 headline portfolio stats." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "handle",
+        "title",
+        "tagline",
+        "bio",
+        "email",
+        "location",
+        "availability",
+        "stats",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio showcase item across reels, videos, posters, and websites.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["reels", "videos", "posters", "websites"] },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "fullStory": { "type": "string", "maxLength": 3000 },
+        "thumbnail": { "type": "string", "maxLength": 1000 },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "16:9", "3:4", "16:10"] },
+        "tags": { "type": "array", "description": "Up to 10 tags." },
+        "tools": { "type": "array", "description": "Up to 10 tools." },
+        "metrics": { "type": "string", "maxLength": 200 },
+        "client": { "type": "string", "maxLength": 120 },
+        "year": { "type": "string", "maxLength": 20 },
+        "liveUrl": { "type": "string", "maxLength": 500 },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "beforeGradeImage": { "type": "string", "maxLength": 1000 },
+        "afterGradeImage": { "type": "string", "maxLength": 1000 },
+        "audioTrack": { "type": "string", "maxLength": 200 },
+        "instagramUrl": { "type": "string", "maxLength": 500 },
+        "instagramShortcode": { "type": "string", "maxLength": 64 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description", "tags", "tools", "sortOrder", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Offered freelance service card and deliverables.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "tagline": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "deliverables": { "type": "array", "description": "Up to 12 deliverables." },
+        "turnaround": { "type": "string", "maxLength": 80 },
+        "tools": { "type": "array", "description": "Up to 12 tools." },
+        "recommendedFor": { "type": "string", "maxLength": 240 },
+        "badge": { "type": "string", "maxLength": 40 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "deliverables", "tools", "sortOrder", "updatedAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Core creative or engineering discipline and proficiency details.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["videography", "reels", "editing", "posters", "web"] },
+        "level": { "type": "number" },
+        "experience": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "tools": { "type": "array", "description": "Up to 12 tools." },
+        "highlights": { "type": "array", "description": "Up to 10 highlights." },
+        "badgeText": { "type": "string", "maxLength": 80 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "level", "description", "tools", "highlights", "sortOrder", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Client review and endorsement card.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 120 },
+        "avatar": { "type": "string", "maxLength": 1000 },
+        "quote": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "rating": { "type": "number" },
+        "projectType": { "type": "string", "maxLength": 120 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "quote", "rating", "sortOrder", "updatedAt"]
+    },
+    "Faq": {
+      "title": "Faq",
+      "description": "Frequently asked question and answer pair.",
+      "type": "object",
+      "properties": {
+        "q": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "a": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["q", "a", "sortOrder", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Client inquiry submitted through the contact form and triaged in the private admin inbox.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "service": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "budget": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["new", "in_review", "replied", "archived"] },
+        "adminNotes": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "service", "budget", "message", "status", "adminNotes", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Verified administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "role"]
+    },
+    "SiteMeta": {
+      "title": "SiteMeta",
+      "description": "Persistent initialization flags for portfolio collections so intentionally empty collections never restore demo defaults.",
+      "type": "object",
+      "properties": {
+        "initializedProjects": { "type": "boolean" },
+        "initializedServices": { "type": "boolean" },
+        "initializedSkills": { "type": "boolean" },
+        "initializedTestimonials": { "type": "boolean" },
+        "initializedFaqs": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "initializedProjects",
+        "initializedServices",
+        "initializedSkills",
+        "initializedTestimonials",
+        "initializedFaqs",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Metadata for an uploaded image or video asset stored persistently in Firestore chunks.",
+      "type": "object",
+      "properties": {
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "contentType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm", "video/quicktime"]
+        },
+        "size": { "type": "number" },
+        "chunkCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fileName", "contentType", "size", "chunkCount", "createdAt"]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Ordered base64 binary chunk belonging to a MediaAsset document.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "number" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 750000 }
+      },
+      "required": ["index", "data"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Verified administrator allowlist documents keyed by UID."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "SiteProfile" },
+      "description": "Public portfolio site profile (doc ID: profile) and persistent initialization metadata (doc ID: meta, schema: SiteMeta)."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "Project" },
+      "description": "Public portfolio project items managed by admin."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "Service" },
+      "description": "Public service offerings managed by admin."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "Skill" },
+      "description": "Public core skills managed by admin."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "Testimonial" },
+      "description": "Public client testimonials managed by admin."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "Faq" },
+      "description": "Public FAQ items managed by admin."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "ContactMessage" },
+      "description": "Private client inquiry inbox. Public can create validated new messages; only verified admin can read, list, update, or delete."
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "MediaAsset" },
+      "description": "Publicly readable uploaded media metadata; only verified admin can list, create, or delete."
+    },
+    "/mediaAssets/{assetId}/chunks/{chunkId}": {
+      "schema": { "$ref": "MediaChunk" },
+      "description": "Publicly readable binary chunks for uploaded media assets; only verified admin can create or delete."
+    }
+  }
+}
